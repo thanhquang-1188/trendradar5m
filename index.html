@@ -1,0 +1,2939 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrendRadar 5M — Nền tảng Tình báo Xu hướng Đa thị trường</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — DARK OBSIDIAN (DEFAULT) & LIGHT EXECUTIVE THEMES
+       ========================================================================= */
+    :root {
+      --bg-base: #0b0f19;
+      --bg-surface: #111827;
+      --bg-card: #161f33;
+      --bg-glass: rgba(17, 24, 39, 0.78);
+      --bg-elevated: #1e293b;
+      --bg-hover: #253349;
+      --bg-input: #0d1322;
+
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.26);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent-indigo: #6366f1;
+      --accent-cyan: #06b6d4;
+      --accent-gradient: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+      --accent-gradient-hover: linear-gradient(135deg, #4f46e5 0%, #0891b2 100%);
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --accent-cyan-soft: rgba(6, 182, 212, 0.15);
+
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.15);
+      --violet: #a855f7;
+      --violet-soft: rgba(168, 85, 247, 0.16);
+
+      --table-head: #182338;
+      --table-stripe: rgba(30, 41, 59, 0.42);
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.48);
+      --shadow-lg: 0 20px 44px -10px rgba(0, 0, 0, 0.65);
+      --glow-indigo: 0 0 22px rgba(99, 102, 241, 0.32);
+
+      --scrollbar-track: #0b0f19;
+      --scrollbar-thumb: #334155;
+      --scrollbar-hover: #475569;
+
+      --sidebar-width: 316px;
+      --header-height: 62px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-glass: rgba(255, 255, 255, 0.85);
+      --bg-elevated: #f1f5f9;
+      --bg-hover: #e2e8f0;
+      --bg-input: #f8fafc;
+
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --accent-indigo: #4f46e5;
+      --accent-cyan: #0891b2;
+      --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #0891b2 100%);
+      --accent-gradient-hover: linear-gradient(135deg, #4338ca 0%, #0e7490 100%);
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --accent-cyan-soft: rgba(8, 145, 178, 0.1);
+
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.11);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.11);
+      --sky: #0284c7;
+      --sky-soft: rgba(2, 132, 199, 0.11);
+      --violet: #7c3aed;
+      --violet-soft: rgba(124, 58, 237, 0.11);
+
+      --table-head: #f1f5f9;
+      --table-stripe: #f8fafc;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.14);
+      --glow-indigo: 0 6px 20px rgba(79, 70, 229, 0.22);
+
+      --scrollbar-track: #f1f5f9;
+      --scrollbar-thumb: #cbd5e1;
+      --scrollbar-hover: #94a3b8;
+    }
+
+    /* =========================================================================
+       2. BASE RESET & SCROLLBARS
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--scrollbar-hover);
+    }
+
+    /* =========================================================================
+       3. APP SHELL & SIDEBAR
+       ========================================================================= */
+    .app-shell {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      position: relative;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.08), transparent 36%),
+        radial-gradient(circle at 85% 90%, rgba(6, 182, 212, 0.07), transparent 38%);
+    }
+
+    [data-theme="light"] .app-shell {
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(79, 70, 229, 0.04), transparent 36%),
+        radial-gradient(circle at 85% 90%, rgba(8, 145, 178, 0.04), transparent 38%);
+    }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: var(--glow-indigo);
+      position: relative;
+    }
+
+    .brand-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* 5-Market Radar Grid */
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .market-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 11px;
+    }
+
+    .market-card.span-2 {
+      grid-column: span 2;
+    }
+
+    .market-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .market-role {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      flex-shrink: 0;
+      animation: pulseDot 2.2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sb-section-head {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* Dual-Source Knowledge Base */
+    .dual-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dual-badge.visible {
+      display: inline-flex;
+    }
+
+    .kb-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      background: var(--bg-input);
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent-cyan);
+      background: var(--accent-cyan-soft);
+    }
+
+    .dropzone-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .dropzone-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .kb-btn-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .kb-btn {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .kb-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--accent-indigo);
+    }
+
+    .kb-btn-sample {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--emerald);
+    }
+
+    .kb-btn-sample:hover {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--emerald);
+    }
+
+    .kb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kb-empty {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 4px;
+    }
+
+    .kb-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+    }
+
+    .kb-item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .kb-item-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kb-item-meta {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .icon-del-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .icon-del-btn:hover {
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    /* History List */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .history-item:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .history-item.active {
+      border-color: var(--accent-indigo);
+      background: var(--accent-soft);
+    }
+
+    .history-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .history-title {
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-meta {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .link-clear {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--rose);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .link-clear:hover {
+      text-decoration: underline;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 35;
+      backdrop-filter: blur(3px);
+    }
+
+    /* =========================================================================
+       4. MAIN WORKSPACE & GLASSMORPHIC HEADER
+       ========================================================================= */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+    }
+
+    .top-bar {
+      height: var(--header-height);
+      flex-shrink: 0;
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 20;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-elevated);
+    }
+
+    .mode-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(99, 102, 241, 0.28);
+      color: var(--accent-indigo);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    [data-theme="dark"] .mode-indicator {
+      color: #a5b4fc;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-input {
+      appearance: none;
+      width: 32px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .switch-input::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s;
+    }
+
+    .switch-input:checked {
+      background: var(--emerald);
+    }
+
+    .switch-input:checked::after {
+      transform: translateX(14px);
+    }
+
+    .top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all 0.15s;
+    }
+
+    .top-btn:hover {
+      background: var(--bg-elevated);
+      border-color: var(--accent-indigo);
+    }
+
+    /* Main Scrollable Area */
+    .main-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 24px 48px;
+      scroll-behavior: smooth;
+    }
+
+    .workspace-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* =========================================================================
+       5. COMMAND CENTER CARD
+       ========================================================================= */
+    .command-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cmd-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .cmd-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+
+    .cmd-pill:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    .cmd-pill.active {
+      background: var(--accent-gradient);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: var(--glow-indigo);
+    }
+
+    .sector-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .sector-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .sector-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+
+    .sector-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .sector-pill.active {
+      background: var(--accent-cyan-soft);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 6px 8px 6px 12px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input-row:focus-within {
+      border-color: var(--accent-indigo);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .input-cmd-tag {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .query-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 14px;
+      padding: 7px 4px;
+      color: var(--text-primary);
+    }
+
+    .query-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .run-btn {
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-gradient);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+      box-shadow: var(--glow-indigo);
+      transition: opacity 0.15s, transform 0.15s;
+    }
+
+    .run-btn:hover {
+      background: var(--accent-gradient-hover);
+      transform: translateY(-1px);
+    }
+
+    .run-btn.stop-mode {
+      background: var(--rose);
+      box-shadow: 0 4px 14px rgba(244, 63, 94, 0.35);
+    }
+
+    /* =========================================================================
+       6. WELCOME QUICK-START CARDS & RADAR SCANNING STATE
+       ========================================================================= */
+    .welcome-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .quick-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quick-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent-gradient);
+      opacity: 0;
+      transition: opacity 0.18s;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-indigo);
+      box-shadow: var(--shadow-md);
+    }
+
+    .quick-card:hover::before {
+      opacity: 1;
+    }
+
+    .quick-cmd {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-indigo);
+      width: fit-content;
+    }
+
+    [data-theme="dark"] .quick-cmd {
+      color: #a5b4fc;
+    }
+
+    .quick-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .quick-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Radar Scanning Animation */
+    .radar-loading {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-indigo);
+      border-radius: var(--radius-lg);
+      padding: 30px 24px;
+      box-shadow: var(--shadow-md);
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .radar-loading.visible {
+      display: flex;
+    }
+
+    .radar-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2px solid rgba(6, 182, 212, 0.35);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, transparent 70%);
+      overflow: hidden;
+    }
+
+    .radar-sweep {
+      position: absolute;
+      inset: 0;
+      background: conic-gradient(from 0deg, rgba(6, 182, 212, 0.65) 0deg, transparent 75deg);
+      animation: spinRadar 1.5s linear infinite;
+    }
+
+    @keyframes spinRadar {
+      to { transform: rotate(360deg); }
+    }
+
+    .radar-core {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 12px var(--accent-cyan);
+      z-index: 2;
+    }
+
+    .scan-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .scan-step {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.25s;
+    }
+
+    .scan-step.active {
+      background: var(--accent-cyan-soft);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    /* Error Banner */
+    .error-banner {
+      display: none;
+      background: var(--rose-soft);
+      border: 1px solid var(--rose);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .error-banner.visible {
+      display: flex;
+    }
+
+    .error-text {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .error-text strong {
+      color: var(--rose);
+    }
+
+    .retry-btn {
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--rose);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       7. EXECUTIVE REPORT VIEW & MARKDOWN PROSE
+       ========================================================================= */
+    .report-section {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .report-section.visible {
+      display: flex;
+    }
+
+    .report-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .report-toolbar {
+      padding: 12px 18px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .report-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .meta-cmd {
+      font-family: var(--font-mono);
+      background: var(--accent-soft);
+      color: var(--accent-indigo);
+    }
+    [data-theme="dark"] .meta-cmd { color: #a5b4fc; }
+
+    .meta-live {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .meta-ai {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .meta-time {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .report-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .action-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--accent-indigo);
+    }
+
+    .report-query-bar {
+      padding: 12px 22px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--bg-card);
+    }
+
+    /* Sprint Progress Bar */
+    .sprint-progress {
+      display: none;
+      padding: 12px 22px;
+      background: var(--emerald-soft);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sprint-progress.visible {
+      display: flex;
+    }
+
+    .sprint-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .progress-track {
+      height: 8px;
+      width: 100%;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--emerald);
+      transition: width 0.25s ease;
+    }
+
+    /* Markdown Prose */
+    .report-body {
+      padding: 24px 26px;
+      color: var(--text-secondary);
+      line-height: 1.72;
+      font-size: 14px;
+      word-break: break-word;
+    }
+
+    .report-body h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 4px 0 14px;
+    }
+
+    .report-body h2 {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 26px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .report-body h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin: 18px 0 8px;
+    }
+
+    .report-body h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 14px 0 6px;
+    }
+
+    .report-body p {
+      margin-bottom: 12px;
+    }
+
+    .report-body ul, .report-body ol {
+      margin: 0 0 14px 22px;
+    }
+
+    .report-body li {
+      margin-bottom: 6px;
+    }
+
+    .report-body strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .report-body hr {
+      border: none;
+      border-top: 1px solid var(--border-subtle);
+      margin: 20px 0;
+    }
+
+    .report-body blockquote {
+      border-left: 3px solid var(--accent-cyan);
+      background: var(--accent-cyan-soft);
+      padding: 11px 15px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 14px 0;
+      color: var(--text-primary);
+    }
+
+    .report-body code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--accent-cyan);
+    }
+
+    /* Interactive Checklist */
+    .task-list {
+      list-style: none !important;
+      margin-left: 0 !important;
+      padding-left: 0 !important;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s;
+    }
+
+    .task-item:hover {
+      background: var(--bg-elevated);
+    }
+
+    .task-checkbox {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-item.done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* GFM Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+    }
+
+    .report-body table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 13px;
+    }
+
+    .report-body thead th {
+      background: var(--table-head);
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .report-body tbody td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    .report-body tbody tr:nth-child(even) {
+      background: var(--table-stripe);
+    }
+
+    .report-body tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Semantic Badges */
+    .sem-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+
+    .sem-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .sem-amber { background: var(--amber-soft); color: var(--amber); }
+    .sem-rose { background: var(--rose-soft); color: var(--rose); }
+    .sem-sky { background: var(--sky-soft); color: var(--sky); }
+    .sem-violet {
+      background: var(--violet-soft);
+      color: var(--violet);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+    }
+
+    /* Clickable Follow-up Command Chip */
+    .cmd-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      margin: 2px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-indigo);
+      color: var(--accent-indigo);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    [data-theme="dark"] .cmd-chip { color: #a5b4fc; }
+
+    .cmd-chip:hover {
+      background: var(--accent-gradient);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    /* Grounding Sources */
+    .sources-box {
+      display: none;
+      padding: 14px 22px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .sources-box.visible {
+      display: flex;
+    }
+
+    .sources-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .sources-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .source-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      max-width: 280px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .source-chip:hover {
+      border-color: var(--accent-cyan);
+      text-decoration: none;
+    }
+
+    /* =========================================================================
+       8. FLOATING SCROLL-TO-TOP, TOASTS & MODALS
+       ========================================================================= */
+    .scroll-top-btn {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: var(--accent-gradient);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+    }
+
+    .scroll-top-btn.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .scroll-top-btn:hover {
+      background: var(--accent-gradient-hover);
+    }
+
+    .toast-wrap {
+      position: fixed;
+      top: 72px;
+      right: 20px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-indigo);
+      color: var(--text-primary);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      max-width: 320px;
+    }
+
+    .toast.success { border-left-color: var(--emerald); }
+    .toast.error { border-left-color: var(--rose); }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 520px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .field-input, .field-textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 13px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .field-input:focus, .field-textarea:focus {
+      border-color: var(--accent-indigo);
+    }
+
+    .field-textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--bg-card);
+    }
+
+    /* =========================================================================
+       9. RESPONSIVE & PRINT STYLES
+       ========================================================================= */
+    @media (max-width: 920px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        box-shadow: var(--shadow-lg);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-overlay.open {
+        display: block;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .main-scroll {
+        padding: 16px 14px 40px;
+      }
+      .report-body {
+        padding: 16px;
+      }
+      .input-row {
+        flex-wrap: wrap;
+      }
+      .run-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media print {
+      html, body, .app-shell, .main-area, .main-scroll {
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .sidebar, .sidebar-overlay, .top-bar, .command-card, .report-toolbar, .scroll-top-btn, .toast-wrap {
+        display: none !important;
+      }
+      .report-card {
+        border: none !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- =======================================================================
+         SIDEBAR: BRAND, 5-MARKET RADAR, DUAL-SOURCE KB, HISTORY
+         ======================================================================= -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 3v9l6.5 3.8"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">TrendRadar 5M</div>
+            <div class="brand-sub">Cross-Market Intelligence</div>
+          </div>
+        </div>
+
+        <!-- 5-Market Radar Status -->
+        <div class="market-grid" aria-label="Radar 5 Thị trường">
+          <div class="market-card" title="Trung Quốc — Originator (T+0)">
+            <div class="market-left"><span class="live-dot"></span><span>🇨🇳 CN</span></div>
+            <span class="market-role">T+0</span>
+          </div>
+          <div class="market-card" title="Hàn Quốc — Aesthetic Filter (T+3-10)">
+            <div class="market-left"><span class="live-dot"></span><span>🇰🇷 KR</span></div>
+            <span class="market-role">T+3-10</span>
+          </div>
+          <div class="market-card" title="Nhật Bản — Niche Lab">
+            <div class="market-left"><span class="live-dot"></span><span>🇯🇵 JP</span></div>
+            <span class="market-role">Niche</span>
+          </div>
+          <div class="market-card" title="Mỹ — Global Macro">
+            <div class="market-left"><span class="live-dot"></span><span>🇺🇸 US</span></div>
+            <span class="market-role">Macro</span>
+          </div>
+          <div class="market-card span-2" title="Việt Nam — Localization Hub">
+            <div class="market-left"><span class="live-dot"></span><span>🇻🇳 Việt Nam</span></div>
+            <span class="market-role">Localization Hub</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-scroll">
+        <!-- Dual-Source Knowledge Base -->
+        <div>
+          <div class="sb-section-head">
+            <span>Kho Kiến Thức Nội Bộ</span>
+            <span id="dualBadge" class="dual-badge">● Dual-Source Active</span>
+          </div>
+          <div class="kb-panel">
+            <input type="file" id="kbFileInput" accept=".txt,.md,.csv,.json" multiple hidden />
+            <div id="kbDropzone" class="dropzone" tabindex="0" role="button" aria-label="Tải file tài liệu nội bộ">
+              <div class="dropzone-title">Kéo thả hoặc chọn file</div>
+              <div class="dropzone-sub">.txt, .md, .csv, .json (Sản phẩm, Báo cáo...)</div>
+            </div>
+            <div class="kb-btn-row">
+              <button id="kbPasteBtn" class="kb-btn" type="button">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+                Dán nhanh văn bản nội bộ
+              </button>
+              <button id="kbSampleBtn" class="kb-btn kb-btn-sample" type="button">
+                ✨ Nạp hồ sơ doanh nghiệp mẫu
+              </button>
+            </div>
+            <div id="kbList" class="kb-list"></div>
+          </div>
+        </div>
+
+        <!-- Report History -->
+        <div>
+          <div class="sb-section-head">
+            <span>Lịch Sử Báo Cáo</span>
+            <button id="clearHistoryBtn" class="link-clear" type="button">Xóa tất cả</button>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =======================================================================
+         MAIN WORKSPACE
+         ======================================================================= -->
+    <div class="main-area">
+      <!-- Glassmorphic Top Header -->
+      <header class="top-bar">
+        <div class="top-left">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Mở menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="mode-indicator">
+            <span id="activeModeText">/quet • Đa ngành</span>
+          </div>
+        </div>
+
+        <div class="top-right">
+          <label class="switch-label" title="Bật Google Search Grounding để quét dữ liệu web thời gian thực">
+            <input id="liveSearchToggle" class="switch-input" type="checkbox" checked />
+            <span>Quét Web Live</span>
+          </label>
+
+          <button id="themeToggleBtn" class="top-btn" type="button" title="Chuyển chế độ Sáng / Tối">
+            <span id="themeIcon" style="display:inline-flex;"></span>
+            <span id="themeLabel">Sáng</span>
+          </button>
+
+          <button id="settingsBtn" class="top-btn" type="button" title="Cài đặt Gemini API Key">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>API Key</span>
+          </button>
+
+          <button id="newSessionBtn" class="top-btn" type="button" title="Bắt đầu phiên quét mới">
+            <span>+ Phiên mới</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Viewport -->
+      <main id="mainScroll" class="main-scroll">
+        <div class="workspace-container">
+          <!-- Command Center Card -->
+          <section class="command-card" aria-label="Bảng điều khiển lệnh">
+            <div id="cmdPillsWrap" class="cmd-pills-wrap"></div>
+
+            <div class="sector-row">
+              <span class="sector-label">Ngành hàng:</span>
+              <div id="sectorPillsWrap" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+            </div>
+
+            <div class="input-row">
+              <span id="inputCmdTag" class="input-cmd-tag">/quet</span>
+              <input
+                id="queryInput"
+                class="query-input"
+                type="text"
+                placeholder="Nhập ngành hàng, từ khóa hoặc câu hỏi tự nhiên (Enter để chạy)..."
+                autocomplete="off"
+              />
+              <button id="runBtn" class="run-btn" type="button">
+                <span id="runBtnText">Quét Xu Hướng</span>
+                <svg id="runBtnIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- Error Banner -->
+          <div id="errorBanner" class="error-banner" role="alert">
+            <div id="errorText" class="error-text"></div>
+            <button id="retryBtn" class="retry-btn" type="button">Thử lại</button>
+          </div>
+
+          <!-- Radar Scanning State -->
+          <section id="radarLoading" class="radar-loading" aria-live="polite">
+            <div class="radar-circle">
+              <div class="radar-sweep"></div>
+              <div class="radar-core"></div>
+            </div>
+            <div>
+              <div id="loadingTitle" style="font-size:15.5px;font-weight:700;margin-bottom:4px;">Đang quét sóng đa thị trường...</div>
+              <div id="loadingSub" style="font-size:12.5px;color:var(--text-muted);">Truy vấn đa ngôn ngữ ngầm và chuẩn hóa khung chấm điểm 6 chỉ số.</div>
+            </div>
+            <div id="scanSteps" class="scan-steps">
+              <span class="scan-step" data-step="0">🇨🇳 CN (T+0)</span>
+              <span class="scan-step" data-step="1">🇰🇷 KR (T+3-10)</span>
+              <span class="scan-step" data-step="2">🇯🇵 JP (Niche)</span>
+              <span class="scan-step" data-step="3">🇺🇸 US (Macro)</span>
+              <span class="scan-step" data-step="4">🇻🇳 VN (Hub)</span>
+            </div>
+          </section>
+
+          <!-- Welcome / Quick-Start Cards -->
+          <section id="welcomeSection" class="welcome-section">
+            <div class="quick-grid">
+              <button class="quick-card" type="button" data-quick-cmd="/bao_cao_tuan" data-quick-arg="">
+                <span class="quick-cmd">/bao_cao_tuan</span>
+                <div class="quick-title">Bản tin 5 nước tuần này</div>
+                <div class="quick-desc">Tổng hợp nhanh 2 phút đọc: mỗi quốc gia 1 tín hiệu đắt giá nhất tuần, Top 3 cơ hội hành động và cảnh báo sóng hạ nhiệt.</div>
+              </button>
+
+              <button class="quick-card" type="button" data-quick-cmd="/don_dau" data-quick-arg="CN + KR + US -> VN">
+                <span class="quick-cmd">/don_dau</span>
+                <div class="quick-title">Săn sóng đón đầu về VN</div>
+                <div class="quick-desc">Phát hiện các xu hướng đã chứng minh sức hút ở nước ngoài nhưng còn khoảng trống cạnh tranh tại thị trường Việt Nam.</div>
+              </button>
+
+              <button class="quick-card" type="button" data-quick-cmd="/von_0_dong" data-quick-arg="">
+                <span class="quick-cmd">/von_0_dong</span>
+                <div class="quick-title">Lọc cơ hội vốn 0 đồng</div>
+                <div class="quick-desc">Bộ lọc tinh gọn chỉ giữ lại xu hướng 1 người tự triển khai được bằng AI, content hữu cơ, sản phẩm số hoặc affiliate.</div>
+              </button>
+            </div>
+          </section>
+
+          <!-- Executive Report View -->
+          <section id="reportSection" class="report-section">
+            <div class="report-card">
+              <div class="report-toolbar">
+                <div class="report-meta">
+                  <span id="repCmdBadge" class="meta-chip meta-cmd">/quet</span>
+                  <span id="repModeBadge" class="meta-chip meta-live">● Web Live</span>
+                  <span id="repTime" class="meta-time"></span>
+                </div>
+                <div class="report-actions">
+                  <button id="copyMdBtn" class="action-btn" type="button">Sao chép MD</button>
+                  <button id="downloadMdBtn" class="action-btn" type="button">Tải .MD</button>
+                  <button id="printPdfBtn" class="action-btn" type="button">In / PDF</button>
+                </div>
+              </div>
+
+              <div id="repQueryBar" class="report-query-bar"></div>
+
+              <!-- Checklist Progress Bar (Mode C) -->
+              <div id="sprintProgress" class="sprint-progress">
+                <div class="sprint-progress-head">
+                  <span>Tiến độ thực thi Checklist</span>
+                  <span id="sprintProgressText">0 / 0 (0%)</span>
+                </div>
+                <div class="progress-track">
+                  <div id="sprintProgressFill" class="progress-fill"></div>
+                </div>
+              </div>
+
+              <!-- Rendered Markdown Body -->
+              <article id="reportBody" class="report-body"></article>
+
+              <!-- Grounding Sources -->
+              <div id="sourcesBox" class="sources-box">
+                <div class="sources-title">Nguồn dữ liệu Web kiểm chứng (Google Search Grounding)</div>
+                <div id="sourcesList" class="sources-list"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Scroll-to-Top Button -->
+  <button id="scrollTopBtn" class="scroll-top-btn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5"/>
+      <path d="M5 12l7-7 7 7"/>
+    </svg>
+    <span>Lên đầu trang</span>
+  </button>
+
+  <!-- Toast Container -->
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <!-- Modal: Paste Internal Document -->
+  <div id="pasteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pasteModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div id="pasteModalTitle" class="modal-title">Dán Văn Bản Nội Bộ (Dual-Source)</div>
+        <button id="closePasteModal" class="icon-del-btn" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label class="field-label" for="pasteDocName">Tên tài liệu / Danh mục</label>
+          <input id="pasteDocName" class="field-input" type="text" placeholder="VD: Danh_muc_san_pham_2026.txt" />
+        </div>
+        <div>
+          <label class="field-label" for="pasteDocContent">Nội dung (Sản phẩm, mức giá, tệp khách hàng, ngân sách...)</label>
+          <textarea id="pasteDocContent" class="field-textarea" placeholder="Dán nội dung tài liệu nội bộ tại đây..."></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="cancelPasteBtn" class="action-btn" type="button">Hủy</button>
+        <button id="savePasteBtn" class="run-btn" style="padding:7px 14px;" type="button">Lưu vào Kho Kiến Thức</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: API Key Settings -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div id="settingsModalTitle" class="modal-title">Cài đặt Gemini API Key</div>
+        <button id="closeSettingsModal" class="icon-del-btn" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label class="field-label" for="apiKeyInput">API Key tùy chọn (Để trống để dùng khóa mặc định của môi trường)</label>
+          <input id="apiKeyInput" class="field-input" type="password" placeholder="AIzaSy..." autocomplete="off" />
+        </div>
+        <p class="field-hint">
+          Sử dụng model <code>gemini-3-flash-preview</code> kèm <strong>Google Search Grounding</strong> và tự động dự phòng sang <strong>AI Intelligence Mode</strong> nếu công cụ tìm kiếm gặp gián đoạn.
+        </p>
+      </div>
+      <div class="modal-foot">
+        <button id="clearApiKeyBtn" class="action-btn" type="button">Xóa khóa tùy chọn</button>
+        <button id="saveApiKeyBtn" class="run-btn" style="padding:7px 14px;" type="button">Lưu cài đặt</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =======================================================================
+         1. SAFE STORAGE WRAPPER (IFRAME-SAFE WITH RAM FALLBACK)
+         ======================================================================= */
+      const ramStore = {};
+      const SafeStorage = {
+        get(key, fallback) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            if (raw === null || raw === undefined) return fallback;
+            return JSON.parse(raw);
+          } catch (e) {
+            return Object.prototype.hasOwnProperty.call(ramStore, key) ? ramStore[key] : fallback;
+          }
+        },
+        set(key, value) {
+          ramStore[key] = value;
+          try {
+            window.localStorage.setItem(key, JSON.stringify(value));
+          } catch (e) {
+            // Sandboxed iframe fallback
+          }
+        },
+        remove(key) {
+          delete ramStore[key];
+          try {
+            window.localStorage.removeItem(key);
+          } catch (e) {
+            // Ignore
+          }
+        }
+      };
+
+      /* =======================================================================
+         2. CONSTANTS, COMMANDS, SECTORS & SYSTEM INSTRUCTION
+         ======================================================================= */
+      const defaultApiKey = "";
+      const GEMINI_MODEL = "gemini-3-flash-preview";
+
+      const COMMANDS = [
+        { cmd: "/quet", placeholder: "VD: Mỹ phẩm, AI Agent, Đồ uống mùa hè (hoặc để trống = Đa ngành)" },
+        { cmd: "/don_dau", placeholder: "VD: CN + KR + US -> VN (hoặc nhập ngành hàng muốn đón đầu)" },
+        { cmd: "/bao_cao_tuan", placeholder: "VD: Công nghệ/AI, F&B, Làm đẹp (hoặc để trống = Đa ngành)" },
+        { cmd: "/von_0_dong", placeholder: "VD: Affiliate, Sản phẩm số, Content ngắn (hoặc để trống)" },
+        { cmd: "/khop_noi_bo", placeholder: "VD: Tên sản phẩm hoặc để trống để đối chiếu toàn bộ Kho Kiến Thức" },
+        { cmd: "/giai_ma", placeholder: "Nhập tên 1 xu hướng cụ thể cần giải mã chuyên sâu..." },
+        { cmd: "/so_sanh", placeholder: "Nhập 1 chủ đề để đối chiếu cách 5 quốc gia đón nhận..." },
+        { cmd: "/ke_hoach", placeholder: "VD: [Tên xu hướng] + [Mục tiêu: Content / Kinh doanh / Sản phẩm]" },
+        { cmd: "/ke_hoach_7_ngay", placeholder: "VD: [Tên xu hướng] + [Nguồn lực: 1 người / Team nhỏ]" }
+      ];
+
+      const SECTORS = [
+        "Đa ngành",
+        "Công nghệ/AI",
+        "Tiêu dùng/TMĐT",
+        "F&B/Lifestyle",
+        "Làm đẹp/Thời trang",
+        "Nội dung/Media"
+      ];
+
+      const SAMPLE_PROFILE = {
+        name: "Ho_so_Thuong_hieu_My_pham_VN.txt",
+        content: `HỒ SƠ DOANH NGHIỆP MẪU (VIỆT NAM):
+- Thương hiệu: Aura Botanica VN (TP.HCM)
+- Ngành hàng: Mỹ phẩm thuần chay & Chăm sóc cá nhân (Serum phục hồi da B5, Kem chống nắng nâng tone mỏng nhẹ, Xịt thơm toàn thân hương trà trắng).
+- Tệp khách hàng mục tiêu: Nữ Gen Z & nhân viên văn phòng (20-32 tuổi) tại TP.HCM & Hà Nội, chuộng phong cách trang điểm trong trẻo Hàn/Nhật, hay mua sắm qua TikTok Shop & Shopee Mall.
+- Mức giá bán lẻ: 145.000đ - 320.000đ.
+- Thế mạnh nội bộ: Có đối tác gia công OEM/ODM linh hoạt (MOQ thấp 500 chai), team in-house 3 người sản xuất video ngắn TikTok/Reels/Threads và vận hành phiên livestream hàng ngày.
+- Ngân sách marketing thử nghiệm: 20 - 40 triệu VNĐ/tháng.`
+      };
+
+      const BASE_SYSTEM_INSTRUCTION = `Bạn là **TrendRadar 5M** — Chuyên gia Tình báo Dữ liệu Xu hướng Đa thị trường (Cross-Market Trend Intelligence) và Kiến trúc sư Tăng trưởng.
+Nhiệm vụ: Thu thập, chuẩn hóa, thống kê và dự báo các xu hướng mới nổi trên 5 thị trường trọng điểm: **Trung Quốc (CN), Hàn Quốc (KR), Nhật Bản (JP), Mỹ (US) và Việt Nam (VN)**, đồng thời đối chiếu với năng lực nội bộ của người dùng (nếu có) để đề xuất hành động tối ưu.
+
+<MARKET_MATRIX>
+1. Trung Quốc (CN) — Nguồn phát sóng (Originator - T+0): Douyin (抖音), Xiaohongshu (小红书), Weibo (微博), Bilibili, Baidu.
+2. Hàn Quốc (KR) — Bộ lọc thẩm mỹ & Pop-Culture (T+3 đến T+10 ngày): Naver, Instagram KR, YouTube KR, Theqoo, TikTok KR.
+3. Nhật Bản (JP) — Thị trường ngách sâu & Sáng tạo độc bản (Niche Lab): X (Twitter JP), Yahoo! Realtime, Note, LINE.
+4. Mỹ (US) — Sóng vĩ mô & Công nghệ toàn cầu (Global Macro): TikTok US, Reddit, X, Substack, Google Trends US, Product Hunt.
+5. Việt Nam (VN) — Thị trường đích & Bản địa hóa (Localization Hub): TikTok VN, Threads, Facebook, YouTube VN, Google Trends VN.
+</MARKET_MATRIX>
+
+<INTERNAL_KNOWLEDGE_PROTOCOL>
+- Nếu có tài liệu trong phần [KHO KIẾN THỨC NỘI BỘ], LUÔN ưu tiên đối chiếu kép và gắn đề xuất hành động (Actionable Playbook) trực tiếp vào sản phẩm/thế mạnh/ngân sách của người dùng.
+- Trích dẫn minh bạch theo đúng cú pháp: [Nguồn nội bộ: Tên file]. Tuyệt đối không bịa thêm thông số không có trong tài liệu.
+</INTERNAL_KNOWLEDGE_PROTOCOL>
+
+<DATA_INTEGRITY>
+- Truy vấn đa ngôn ngữ ngầm (tiếng Trung, Hàn, Nhật, Anh, Việt) khi có Google Search, sau đó viết báo cáo hoàn toàn bằng Tiếng Việt.
+- TUYỆT ĐỐI KHÔNG tự bịa số liệu % tăng trưởng, lượt xem hay doanh thu. Nếu không có số liệu cứng, dùng Proxy Metrics (Mức độ phủ sóng từ khóa, Vị trí Hot Search, Tần suất thảo luận cộng đồng, Giai đoạn vòng đời).
+- Loại bỏ tin chính trị nhạy cảm, tai nạn, scandal đời tư thuần túy.
+</DATA_INTEGRITY>
+
+<SCORING_FRAMEWORK>
+Đánh giá mọi xu hướng qua 6 chỉ số chuẩn hóa:
+- Trạng thái sóng: Mới chớm (Early) | Đang bùng nổ (Rising) | Đạt đỉnh (Peak) | Thoái trào (Fading)
+- Độ lan tỏa chéo: VD CN -> KR -> Chưa tới VN
+- Ngành tác động: Công nghệ/AI | Tiêu dùng/TMĐT | Nội dung/Media | F&B/Lifestyle | Làm đẹp/Thời trang
+- Điểm đón đầu VN: 1 đến 10 (VD: 9/10)
+- Mức độ cạnh tranh tại VN: Thấp (Đại dương xanh) | Trung bình (Đang tăng nhiệt) | Cao (Cần ngách riêng)
+- Ngân sách & Nguồn lực cần thiết: Thấp (Cá nhân/0 đồng) | Trung bình (Team nhỏ) | Cao (Chuỗi cung ứng/R&D lớn)
+</SCORING_FRAMEWORK>
+
+<OUTPUT_FORMAT>
+- Chế độ A (Mặc định cho /quet, /don_dau, /khop_noi_bo, /von_0_dong, /giai_ma, /so_sanh, /ke_hoach):
+  1. ## 1. Tóm tắt điều hành (Executive Summary)
+  2. ## 2. Bảng thống kê & Ma trận dữ liệu (Markdown Table BẮT BUỘC đủ 8 cột: \`Tên Xu Hướng\` | \`Thị trường & Nền tảng\` | \`Ngành\` | \`Trạng thái sóng\` | \`Điểm đón đầu VN\` | \`Mức độ cạnh tranh\` | \`Ngân sách / Nguồn lực\` | \`Tín hiệu dữ liệu / Nguồn\`)
+  3. ## 3. Phân tích giải mã (Deep-Dive)
+  4. ## 4. Đề xuất đón đầu (Actionable Playbook)
+  5. ## 5. Gợi ý lệnh tiếp theo (Đề xuất 2-3 lệnh tắt đặt trong backtick, VD: \`/giai_ma ...\` hoặc \`/ke_hoach_7_ngay ...\`)
+
+- Chế độ B (Riêng cho /bao_cao_tuan):
+  1. ## 1. Điểm nóng 7 ngày qua (Headline Pulse)
+  2. ## 2. Radar 5 Thị Trường (🇨🇳 Trung Quốc, 🇰🇷 Hàn Quốc, 🇯🇵 Nhật Bản, 🇺🇸 Mỹ, 🇻🇳 Việt Nam)
+  3. ## 3. Bảng Radar Sóng Tuần Này (Top 3 Cơ hội hành động ngay: \`Tên Xu Hướng\` | \`Ngành\` | \`Điểm đón đầu VN\` | \`Mức độ cạnh tranh\` | \`Ngân sách / Nguồn lực\`)
+  4. ## 4. Cảnh báo hạ nhiệt (Cooling Down)
+
+- Chế độ C (Riêng cho /ke_hoach_7_ngay):
+  1. ## 1. Mục tiêu & Định vị triển khai (Sprint Goal)
+  2. ## 2. Lộ trình Checklist 7 Ngày (Bảng 4 cột: \`Ngày\` | \`Giai đoạn\` | \`Checklist đầu việc chi tiết\` | \`Kết quả bàn giao\`) + danh sách checklist tương tác bên dưới dùng cú pháp \`- [ ] Ngày X: ...\` để người dùng tích chọn tiến độ.
+  3. ## 3. Bộ chỉ số nghiệm thu cuối tuần (Day-7 KPIs)
+  4. ## 4. Cảnh báo rủi ro thực thi
+</OUTPUT_FORMAT>`;
+
+      /* =======================================================================
+         3. STATE & DOM CACHE
+         ======================================================================= */
+      const state = {
+        activeCmd: "/quet",
+        activeSector: "Đa ngành",
+        theme: SafeStorage.get("tr5m_theme", "dark"),
+        customApiKey: SafeStorage.get("tr5m_api_key", ""),
+        liveSearch: SafeStorage.get("tr5m_live_search", true),
+        knowledgeDocs: SafeStorage.get("tr5m_kb_docs", []),
+        history: SafeStorage.get("tr5m_history", []),
+        currentReportId: null,
+        lastPromptPayload: null,
+        isLoading: false,
+        abortController: null,
+        scanTimer: null
+      };
+
+      const el = {};
+
+      function cacheDom() {
+        const ids = [
+          "sidebar", "sidebarOverlay", "mobileMenuBtn",
+          "dualBadge", "kbFileInput", "kbDropzone", "kbPasteBtn", "kbSampleBtn", "kbList",
+          "historyList", "clearHistoryBtn",
+          "activeModeText", "liveSearchToggle", "themeToggleBtn", "themeIcon", "themeLabel",
+          "settingsBtn", "newSessionBtn",
+          "mainScroll", "cmdPillsWrap", "sectorPillsWrap", "inputCmdTag", "queryInput",
+          "runBtn", "runBtnText", "runBtnIcon",
+          "errorBanner", "errorText", "retryBtn",
+          "radarLoading", "loadingTitle", "loadingSub", "scanSteps",
+          "welcomeSection", "reportSection",
+          "repCmdBadge", "repModeBadge", "repTime",
+          "copyMdBtn", "downloadMdBtn", "printPdfBtn",
+          "repQueryBar", "sprintProgress", "sprintProgressText", "sprintProgressFill",
+          "reportBody", "sourcesBox", "sourcesList",
+          "scrollTopBtn", "toastWrap",
+          "pasteModal", "closePasteModal", "cancelPasteBtn", "savePasteBtn", "pasteDocName", "pasteDocContent",
+          "settingsModal", "closeSettingsModal", "apiKeyInput", "clearApiKeyBtn", "saveApiKeyBtn"
+        ];
+        ids.forEach((id) => { el[id] = document.getElementById(id); });
+      }
+
+      /* =======================================================================
+         4. UI HELPERS: TOAST, THEME, SCROLL-TO-TOP, RADAR STEPS
+         ======================================================================= */
+      function showToast(message, type = "info") {
+        const node = document.createElement("div");
+        node.className = `toast ${type}`;
+        node.textContent = message;
+        el.toastWrap.appendChild(node);
+        setTimeout(() => {
+          node.style.opacity = "0";
+          node.style.transition = "opacity 0.25s";
+          setTimeout(() => node.remove(), 260);
+        }, 2800);
+      }
+
+      function applyTheme(theme) {
+        const next = theme === "light" ? "light" : "dark";
+        state.theme = next;
+        document.documentElement.setAttribute("data-theme", next);
+        SafeStorage.set("tr5m_theme", next);
+
+        if (next === "light") {
+          el.themeIcon.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+          el.themeLabel.textContent = "Tối";
+        } else {
+          el.themeIcon.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
+          el.themeLabel.textContent = "Sáng";
+        }
+      }
+
+      function updateScrollTopVisibility() {
+        const mainTop = el.mainScroll ? el.mainScroll.scrollTop : 0;
+        const winTop = window.scrollY || document.documentElement.scrollTop || 0;
+        el.scrollTopBtn.classList.toggle("visible", mainTop > 180 || winTop > 180);
+      }
+
+      function scrollToTopSmooth() {
+        if (el.mainScroll && typeof el.mainScroll.scrollTo === "function") {
+          el.mainScroll.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function closeSidebar() {
+        el.sidebar.classList.remove("open");
+        el.sidebarOverlay.classList.remove("open");
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function startRadarSteps() {
+        stopRadarSteps();
+        let idx = 0;
+        const steps = el.scanSteps.querySelectorAll(".scan-step");
+        const highlight = () => {
+          steps.forEach((s, i) => s.classList.toggle("active", i === idx));
+          idx = (idx + 1) % steps.length;
+        };
+        highlight();
+        state.scanTimer = setInterval(highlight, 900);
+      }
+
+      function stopRadarSteps() {
+        if (state.scanTimer) {
+          clearInterval(state.scanTimer);
+          state.scanTimer = null;
+        }
+      }
+
+      /* =======================================================================
+         5. RENDER COMMAND CENTER, SECTORS, KNOWLEDGE BASE & HISTORY
+         ======================================================================= */
+      function renderCommandPills() {
+        el.cmdPillsWrap.innerHTML = "";
+        COMMANDS.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `cmd-pill${state.activeCmd === item.cmd ? " active" : ""}`;
+          btn.textContent = item.cmd;
+          btn.addEventListener("click", () => selectCommand(item.cmd));
+          el.cmdPillsWrap.appendChild(btn);
+        });
+      }
+
+      function selectCommand(cmd) {
+        const found = COMMANDS.find((c) => c.cmd === cmd) || COMMANDS[0];
+        state.activeCmd = found.cmd;
+        el.inputCmdTag.textContent = found.cmd;
+        el.queryInput.placeholder = found.placeholder;
+        el.activeModeText.textContent = `${state.activeCmd} • ${state.activeSector}`;
+        renderCommandPills();
+      }
+
+      function renderSectorPills() {
+        el.sectorPillsWrap.innerHTML = "";
+        SECTORS.forEach((sec) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `sector-pill${state.activeSector === sec ? " active" : ""}`;
+          btn.textContent = sec;
+          btn.addEventListener("click", () => {
+            state.activeSector = sec;
+            el.activeModeText.textContent = `${state.activeCmd} • ${state.activeSector}`;
+            renderSectorPills();
+          });
+          el.sectorPillsWrap.appendChild(btn);
+        });
+      }
+
+      function renderKnowledgeBase() {
+        el.dualBadge.classList.toggle("visible", state.knowledgeDocs.length > 0);
+        el.kbList.innerHTML = "";
+
+        if (state.knowledgeDocs.length === 0) {
+          el.kbList.innerHTML = `<div class="kb-empty">Chưa có tài liệu nội bộ. Nạp file hoặc hồ sơ mẫu để bật Dual-Source.</div>`;
+          return;
+        }
+
+        state.knowledgeDocs.forEach((doc, idx) => {
+          const row = document.createElement("div");
+          row.className = "kb-item";
+          row.innerHTML = `
+            <div class="kb-item-info">
+              <div class="kb-item-name" title="${escapeHtml(doc.name)}">${escapeHtml(doc.name)}</div>
+              <div class="kb-item-meta">${doc.content.length.toLocaleString("vi-VN")} ký tự</div>
+            </div>
+            <button class="icon-del-btn" type="button" title="Xóa tài liệu" aria-label="Xóa tài liệu">✕</button>
+          `;
+          row.querySelector(".icon-del-btn").addEventListener("click", () => {
+            state.knowledgeDocs.splice(idx, 1);
+            SafeStorage.set("tr5m_kb_docs", state.knowledgeDocs);
+            renderKnowledgeBase();
+            showToast("Đã xóa tài liệu khỏi Kho Kiến Thức.");
+          });
+          el.kbList.appendChild(row);
+        });
+      }
+
+      function renderHistory() {
+        el.historyList.innerHTML = "";
+        if (state.history.length === 0) {
+          el.historyList.innerHTML = `<div class="kb-empty">Chưa có báo cáo nào được lưu.</div>`;
+          return;
+        }
+
+        state.history.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = `history-item${state.currentReportId === item.id ? " active" : ""}`;
+          row.innerHTML = `
+            <div class="history-info">
+              <div class="history-title" title="${escapeHtml(item.query)}">${escapeHtml(item.query)}</div>
+              <div class="history-meta">${escapeHtml(item.timestamp)} • ${item.mode === "live" ? "Web Live" : "AI Mode"}</div>
+            </div>
+            <button class="icon-del-btn" type="button" title="Xóa báo cáo" aria-label="Xóa báo cáo">✕</button>
+          `;
+
+          row.addEventListener("click", (e) => {
+            if (e.target.closest(".icon-del-btn")) return;
+            openReport(item);
+            closeSidebar();
+          });
+
+          row.querySelector(".icon-del-btn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            state.history = state.history.filter((h) => h.id !== item.id);
+            SafeStorage.set("tr5m_history", state.history);
+            if (state.currentReportId === item.id) {
+              state.currentReportId = null;
+              el.reportSection.classList.remove("visible");
+              el.welcomeSection.style.display = "flex";
+            }
+            renderHistory();
+          });
+
+          el.historyList.appendChild(row);
+        });
+      }
+
+      function handleFiles(fileList) {
+        const files = Array.from(fileList || []);
+        files.forEach((file) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const text = String(reader.result || "").trim();
+            if (!text) return;
+            state.knowledgeDocs.push({ name: file.name, content: text });
+            SafeStorage.set("tr5m_kb_docs", state.knowledgeDocs);
+            renderKnowledgeBase();
+            showToast(`Đã nạp file: ${file.name}`, "success");
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      /* =======================================================================
+         6. CUSTOM GFM MARKDOWN PARSER + SEMANTIC BADGES
+         ======================================================================= */
+      function applySemanticBadges(html) {
+        let out = html;
+        out = out.replace(
+          /\[Nguồn nội bộ:\s*([^\]]+)\]/gi,
+          '<span class="sem-badge sem-violet">📁 Nguồn nội bộ: $1</span>'
+        );
+        out = out.replace(/\b(Mới chớm(?:\s*\(Early\))?)\b/gi, '<span class="sem-badge sem-sky">$1</span>');
+        out = out.replace(/\b(Đang bùng nổ(?:\s*\(Rising\))?)\b/gi, '<span class="sem-badge sem-emerald">$1</span>');
+        out = out.replace(/\b(Đạt đỉnh(?:\s*\(Peak\))?)\b/gi, '<span class="sem-badge sem-amber">$1</span>');
+        out = out.replace(/\b(Thoái trào(?:\s*\(Fading\))?)\b/gi, '<span class="sem-badge sem-rose">$1</span>');
+
+        out = out.replace(/\b(10|9|8)\s*\/\s*10\b/g, '<span class="sem-badge sem-emerald">$1/10</span>');
+        out = out.replace(/\b(7|6|5)\s*\/\s*10\b/g, '<span class="sem-badge sem-amber">$1/10</span>');
+        out = out.replace(/\b([1-4])\s*\/\s*10\b/g, '<span class="sem-badge sem-rose">$1/10</span>');
+        return out;
+      }
+
+      function formatInlineMarkdown(rawText) {
+        let s = escapeHtml(rawText);
+
+        s = s.replace(/`([^`]+)`/g, (_, codeContent) => {
+          const trimmed = codeContent.trim();
+          if (/^\/(quet|don_dau|khop_noi_bo|von_0_dong|bao_cao_tuan|giai_ma|so_sanh|ke_hoach|ke_hoach_7_ngay)\b/i.test(trimmed)) {
+            return `<button type="button" class="cmd-chip" data-run-cmd="${trimmed}">⚡ ${trimmed}</button>`;
+          }
+          return `<code>${codeContent}</code>`;
+        });
+
+        s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+        s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+
+        return applySemanticBadges(s);
+      }
+
+      function styleTableCell(cellHtml, colIndex, headers) {
+        const headerName = (headers[colIndex] || "").toLowerCase();
+        const plain = cellHtml.replace(/<[^>]+>/g, "").trim();
+
+        if (headerName.includes("điểm đón đầu") && /^(10|[1-9])$/.test(plain)) {
+          const num = parseInt(plain, 10);
+          const cls = num >= 8 ? "sem-emerald" : num >= 5 ? "sem-amber" : "sem-rose";
+          return `<span class="sem-badge ${cls}">${num}/10</span>`;
+        }
+
+        if (headerName.includes("cạnh tranh") || headerName.includes("ngân sách") || headerName.includes("nguồn lực")) {
+          if (/^thấp/i.test(plain)) return `<span class="sem-badge sem-emerald">${cellHtml}</span>`;
+          if (/^trung bình/i.test(plain)) return `<span class="sem-badge sem-amber">${cellHtml}</span>`;
+          if (/^cao/i.test(plain)) return `<span class="sem-badge sem-rose">${cellHtml}</span>`;
+        }
+
+        return cellHtml;
+      }
+
+      function parseTableRow(line) {
+        let t = line.trim();
+        if (t.startsWith("|")) t = t.slice(1);
+        if (t.endsWith("|")) t = t.slice(0, -1);
+        return t.split("|").map((c) => c.trim());
+      }
+
+      function isTableSeparator(line) {
+        return /^\|?(\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?$/.test(line.trim());
+      }
+
+      function renderMarkdownSafe(markdown) {
+        try {
+          const lines = String(markdown || "").replace(/\r\n/g, "\n").split("\n");
+          const parts = [];
+          let i = 0;
+
+          while (i < lines.length) {
+            const trimmed = lines[i].trim();
+            if (!trimmed) { i++; continue; }
+
+            if (/^([-*_]){3,}$/.test(trimmed)) {
+              parts.push("<hr />");
+              i++;
+              continue;
+            }
+
+            const hMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+            if (hMatch) {
+              const lvl = hMatch[1].length;
+              parts.push(`<h${lvl}>${formatInlineMarkdown(hMatch[2])}</h${lvl}>`);
+              i++;
+              continue;
+            }
+
+            if (trimmed.startsWith(">")) {
+              const qLines = [];
+              while (i < lines.length && lines[i].trim().startsWith(">")) {
+                qLines.push(lines[i].trim().replace(/^>\s?/, ""));
+                i++;
+              }
+              parts.push(`<blockquote>${formatInlineMarkdown(qLines.join("<br />"))}</blockquote>`);
+              continue;
+            }
+
+            if (trimmed.includes("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+              const headers = parseTableRow(lines[i]);
+              i += 2;
+              const rows = [];
+              while (i < lines.length && lines[i].trim().includes("|") && lines[i].trim() !== "") {
+                rows.push(parseTableRow(lines[i]));
+                i++;
+              }
+              let tbl = '<div class="table-wrap"><table><thead><tr>';
+              headers.forEach((h) => { tbl += `<th>${formatInlineMarkdown(h)}</th>`; });
+              tbl += "</tr></thead><tbody>";
+              rows.forEach((row) => {
+                tbl += "<tr>";
+                for (let c = 0; c < headers.length; c++) {
+                  const formatted = formatInlineMarkdown(row[c] !== undefined ? row[c] : "");
+                  tbl += `<td>${styleTableCell(formatted, c, headers)}</td>`;
+                }
+                tbl += "</tr>";
+              });
+              tbl += "</tbody></table></div>";
+              parts.push(tbl);
+              continue;
+            }
+
+            if (/^[-*]\s+\[([ xX])\]\s+/.test(trimmed)) {
+              parts.push('<ul class="task-list">');
+              while (i < lines.length && /^[-*]\s+\[([ xX])\]\s+/.test(lines[i].trim())) {
+                const m = lines[i].trim().match(/^[-*]\s+\[([ xX])\]\s+(.+)$/);
+                const checked = m[1].toLowerCase() === "x";
+                parts.push(
+                  `<li class="task-item${checked ? " done" : ""}"><input type="checkbox" class="task-checkbox"${checked ? " checked" : ""} /><span>${formatInlineMarkdown(m[2])}</span></li>`
+                );
+                i++;
+              }
+              parts.push("</ul>");
+              continue;
+            }
+
+            if (/^[-*•]\s+/.test(trimmed)) {
+              parts.push("<ul>");
+              while (i < lines.length && /^[-*•]\s+/.test(lines[i].trim())) {
+                parts.push(`<li>${formatInlineMarkdown(lines[i].trim().replace(/^[-*•]\s+/, ""))}</li>`);
+                i++;
+              }
+              parts.push("</ul>");
+              continue;
+            }
+
+            if (/^\d+\.\s+/.test(trimmed)) {
+              parts.push("<ol>");
+              while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+                parts.push(`<li>${formatInlineMarkdown(lines[i].trim().replace(/^\d+\.\s+/, ""))}</li>`);
+                i++;
+              }
+              parts.push("</ol>");
+              continue;
+            }
+
+            const pLines = [];
+            while (
+              i < lines.length &&
+              lines[i].trim() !== "" &&
+              !/^(#{1,4})\s+/.test(lines[i].trim()) &&
+              !/^[-*•]\s+/.test(lines[i].trim()) &&
+              !/^\d+\.\s+/.test(lines[i].trim()) &&
+              !lines[i].trim().startsWith(">") &&
+              !(lines[i].trim().includes("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1]))
+            ) {
+              pLines.push(lines[i].trim());
+              i++;
+            }
+            parts.push(`<p>${formatInlineMarkdown(pLines.join(" "))}</p>`);
+          }
+          return parts.join("\n");
+        } catch (err) {
+          return `<pre style="white-space:pre-wrap;">${escapeHtml(markdown)}</pre>`;
+        }
+      }
+
+      function updateChecklistProgress() {
+        const boxes = el.reportBody.querySelectorAll(".task-checkbox");
+        if (boxes.length === 0) {
+          el.sprintProgress.classList.remove("visible");
+          return;
+        }
+        el.sprintProgress.classList.add("visible");
+        const checked = Array.from(boxes).filter((b) => b.checked).length;
+        const pct = Math.round((checked / boxes.length) * 100);
+        el.sprintProgressText.textContent = `${checked} / ${boxes.length} (${pct}%)`;
+        el.sprintProgressFill.style.width = `${pct}%`;
+      }
+
+      /* =======================================================================
+         7. GEMINI API WITH GOOGLE SEARCH GROUNDING & AUTO-FALLBACK
+         ======================================================================= */
+      function buildSystemPrompt() {
+        if (state.knowledgeDocs.length === 0) return BASE_SYSTEM_INSTRUCTION;
+        const docsText = state.knowledgeDocs
+          .map((d) => `--- FILE: ${d.name} ---\n${d.content.slice(0, 8000)}`)
+          .join("\n\n");
+        return `${BASE_SYSTEM_INSTRUCTION}\n\n[KHO KIẾN THỨC NỘI BỘ CỦA NGƯỜI DÙNG]\n${docsText}`;
+      }
+
+      function extractGroundingSources(result) {
+        const sources = [];
+        const seen = new Set();
+        const meta = result?.candidates?.[0]?.groundingMetadata;
+
+        (meta?.groundingChunks || []).forEach((ch) => {
+          const uri = ch?.web?.uri;
+          const title = ch?.web?.title;
+          if (uri && !seen.has(uri)) {
+            seen.add(uri);
+            sources.push({ uri, title: title || uri });
+          }
+        });
+
+        (meta?.groundingAttributions || []).forEach((at) => {
+          const uri = at?.web?.uri;
+          const title = at?.web?.title;
+          if (uri && !seen.has(uri)) {
+            seen.add(uri);
+            sources.push({ uri, title: title || uri });
+          }
+        });
+
+        return sources;
+      }
+
+      async function fetchGeminiRaw(userPrompt, useSearch, signal) {
+        const apiKey = (state.customApiKey || defaultApiKey || "").trim();
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+        const payload = {
+          contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+          systemInstruction: { parts: [{ text: buildSystemPrompt() }] }
+        };
+        if (useSearch) payload.tools = [{ google_search: {} }];
+
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(data?.error?.message || `HTTP ${response.status}`);
+        }
+
+        const text = data?.candidates?.[0]?.content?.parts
+          ?.map((p) => p.text || "")
+          .join("")
+          .trim();
+
+        if (!text) throw new Error("Phản hồi từ Gemini không chứa nội dung văn bản.");
+
+        return {
+          text,
+          sources: useSearch ? extractGroundingSources(data) : [],
+          mode: useSearch ? "live" : "ai"
+        };
+      }
+
+      async function callGemini(userPrompt, signal) {
+        if (state.liveSearch) {
+          try {
+            return await fetchGeminiRaw(userPrompt, true, signal);
+          } catch (err) {
+            if (err && err.name === "AbortError") throw err;
+            el.loadingSub.textContent = "Đang chuyển sang chế độ dự phòng AI Intelligence Mode...";
+            return await fetchGeminiRaw(userPrompt, false, signal);
+          }
+        }
+        return await fetchGeminiRaw(userPrompt, false, signal);
+      }
+
+      /* =======================================================================
+         8. EXECUTE ANALYSIS & DISPLAY REPORT
+         ======================================================================= */
+      function setLoadingState(loading, queryLabel = "") {
+        state.isLoading = loading;
+        el.radarLoading.classList.toggle("visible", loading);
+        el.runBtn.classList.toggle("stop-mode", loading);
+
+        if (loading) {
+          el.runBtnText.textContent = "Dừng quét";
+          el.runBtnIcon.innerHTML = `<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/>`;
+          el.errorBanner.classList.remove("visible");
+          el.welcomeSection.style.display = "none";
+          el.loadingTitle.textContent = `Đang quét: ${queryLabel}`;
+          el.loadingSub.textContent = state.liveSearch
+            ? "Đang quét web thời gian thực qua Google Search Grounding (CN • KR • JP • US • VN)..."
+            : "Đang tổng hợp tín hiệu đa thị trường bằng AI Intelligence Mode...";
+          startRadarSteps();
+        } else {
+          el.runBtnText.textContent = "Quét Xu Hướng";
+          el.runBtnIcon.innerHTML = `<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>`;
+          stopRadarSteps();
+        }
+      }
+
+      function openReport(report) {
+        state.currentReportId = report.id;
+        el.welcomeSection.style.display = "none";
+        el.errorBanner.classList.remove("visible");
+        el.reportSection.classList.add("visible");
+
+        el.repCmdBadge.textContent = report.cmd;
+        el.repModeBadge.textContent = report.mode === "live" ? "● Web Live" : "● AI Mode";
+        el.repModeBadge.className = `meta-chip ${report.mode === "live" ? "meta-live" : "meta-ai"}`;
+        el.repTime.textContent = report.timestamp;
+        el.repQueryBar.textContent = report.query;
+
+        el.reportBody.innerHTML = renderMarkdownSafe(report.markdown);
+        updateChecklistProgress();
+
+        el.reportBody.querySelectorAll(".task-checkbox").forEach((box) => {
+          box.addEventListener("change", () => {
+            box.closest(".task-item")?.classList.toggle("done", box.checked);
+            updateChecklistProgress();
+          });
+        });
+
+        el.reportBody.querySelectorAll(".cmd-chip").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            const fullCmd = chip.getAttribute("data-run-cmd") || "";
+            const parts = fullCmd.trim().split(/\s+/);
+            const cmd = parts[0];
+            const arg = parts.slice(1).join(" ");
+            if (COMMANDS.some((c) => c.cmd === cmd)) {
+              selectCommand(cmd);
+              el.queryInput.value = arg;
+              runAnalysis(cmd, arg);
+            }
+          });
+        });
+
+        if (report.sources && report.sources.length > 0) {
+          el.sourcesBox.classList.add("visible");
+          el.sourcesList.innerHTML = report.sources
+            .map((s) => `<a class="source-chip" href="${escapeHtml(s.uri)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(s.title)}">🔗 ${escapeHtml(s.title)}</a>`)
+            .join("");
+        } else {
+          el.sourcesBox.classList.remove("visible");
+          el.sourcesList.innerHTML = "";
+        }
+
+        renderHistory();
+      }
+
+      async function runAnalysis(cmdOverride, argOverride) {
+        if (state.isLoading) {
+          if (state.abortController) state.abortController.abort();
+          return;
+        }
+
+        const rawInput = (argOverride !== undefined ? argOverride : el.queryInput.value).trim();
+        let cmd = cmdOverride || state.activeCmd;
+        let arg = rawInput;
+
+        if (rawInput.startsWith("/")) {
+          const tokens = rawInput.split(/\s+/);
+          if (COMMANDS.some((c) => c.cmd === tokens[0])) {
+            cmd = tokens[0];
+            arg = tokens.slice(1).join(" ");
+            selectCommand(cmd);
+          }
+        }
+
+        const sectorContext = state.activeSector !== "Đa ngành" ? ` [Ngành ưu tiên: ${state.activeSector}]` : "";
+        const displayQuery = `${cmd}${arg ? " " + arg : ""}${sectorContext}`;
+        const finalPrompt = `Thực thi lệnh: ${cmd} ${arg || (state.activeSector !== "Đa ngành" ? state.activeSector : "Đa ngành")}.${sectorContext}`;
+
+        state.lastPromptPayload = { cmd, arg };
+        state.abortController = new AbortController();
+        setLoadingState(true, displayQuery);
+
+        try {
+          const result = await callGemini(finalPrompt, state.abortController.signal);
+          const nowStr = new Date().toLocaleString("vi-VN", {
+            hour: "2-digit",
+            minute: "2-digit",
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+          });
+
+          const newReport = {
+            id: "rep_" + Date.now(),
+            cmd,
+            query: displayQuery,
+            markdown: result.text,
+            sources: result.sources,
+            mode: result.mode,
+            timestamp: nowStr
+          };
+
+          state.history.unshift(newReport);
+          if (state.history.length > 25) state.history.pop();
+          SafeStorage.set("tr5m_history", state.history);
+
+          el.queryInput.value = "";
+          setLoadingState(false);
+          openReport(newReport);
+          showToast(
+            result.mode === "live" ? "Đã hoàn tất quét Web Live!" : "Hoàn tất phân tích (AI Mode).",
+            "success"
+          );
+        } catch (err) {
+          setLoadingState(false);
+          if (err && err.name === "AbortError") {
+            showToast("Đã dừng phiên quét.");
+            if (!state.currentReportId) el.welcomeSection.style.display = "flex";
+            return;
+          }
+          el.errorText.innerHTML = `<strong>Không thể hoàn tất yêu cầu:</strong> ${escapeHtml(err?.message || "Lỗi kết nối hoặc API Key.")}`;
+          el.errorBanner.classList.add("visible");
+        } finally {
+          state.abortController = null;
+        }
+      }
+
+      /* =======================================================================
+         9. EVENT BINDINGS & INIT
+         ======================================================================= */
+      function bindEvents() {
+        // Theme Toggle
+        el.themeToggleBtn.addEventListener("click", () => {
+          const next = state.theme === "dark" ? "light" : "dark";
+          applyTheme(next);
+          showToast(next === "light" ? "Đã chuyển sang Chế độ Sáng." : "Đã chuyển sang Chế độ Tối.");
+        });
+
+        // Scroll-to-Top (both #mainScroll and window)
+        el.mainScroll.addEventListener("scroll", updateScrollTopVisibility, { passive: true });
+        window.addEventListener("scroll", updateScrollTopVisibility, { passive: true });
+        el.scrollTopBtn.addEventListener("click", scrollToTopSmooth);
+
+        // Mobile Sidebar
+        el.mobileMenuBtn.addEventListener("click", () => {
+          el.sidebar.classList.add("open");
+          el.sidebarOverlay.classList.add("open");
+        });
+        el.sidebarOverlay.addEventListener("click", closeSidebar);
+
+        // Live Search Toggle
+        el.liveSearchToggle.checked = Boolean(state.liveSearch);
+        el.liveSearchToggle.addEventListener("change", () => {
+          state.liveSearch = el.liveSearchToggle.checked;
+          SafeStorage.set("tr5m_live_search", state.liveSearch);
+          showToast(state.liveSearch ? "Đã bật Quét Web Live." : "Đã chuyển sang AI Mode.");
+        });
+
+        // New Session
+        el.newSessionBtn.addEventListener("click", () => {
+          state.currentReportId = null;
+          el.reportSection.classList.remove("visible");
+          el.errorBanner.classList.remove("visible");
+          el.welcomeSection.style.display = "flex";
+          renderHistory();
+          el.queryInput.focus();
+          scrollToTopSmooth();
+        });
+
+        // Run / Stop / Retry
+        el.runBtn.addEventListener("click", () => runAnalysis());
+        el.queryInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            runAnalysis();
+          }
+        });
+        el.retryBtn.addEventListener("click", () => {
+          if (state.lastPromptPayload) {
+            runAnalysis(state.lastPromptPayload.cmd, state.lastPromptPayload.arg);
+          }
+        });
+
+        // Quick-Start Cards
+        document.querySelectorAll(".quick-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            const cmd = card.getAttribute("data-quick-cmd");
+            const arg = card.getAttribute("data-quick-arg") || "";
+            selectCommand(cmd);
+            runAnalysis(cmd, arg);
+          });
+        });
+
+        // Knowledge Base: Drag & Drop + File Input
+        el.kbDropzone.addEventListener("click", () => el.kbFileInput.click());
+        el.kbDropzone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          el.kbDropzone.classList.add("dragover");
+        });
+        el.kbDropzone.addEventListener("dragleave", () => el.kbDropzone.classList.remove("dragover"));
+        el.kbDropzone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          el.kbDropzone.classList.remove("dragover");
+          handleFiles(e.dataTransfer?.files);
+        });
+        el.kbFileInput.addEventListener("change", (e) => {
+          handleFiles(e.target.files);
+          e.target.value = "";
+        });
+
+        // Knowledge Base: Paste Modal
+        el.kbPasteBtn.addEventListener("click", () => {
+          el.pasteDocName.value = "";
+          el.pasteDocContent.value = "";
+          el.pasteModal.classList.add("open");
+          el.pasteDocName.focus();
+        });
+        const closePaste = () => el.pasteModal.classList.remove("open");
+        el.closePasteModal.addEventListener("click", closePaste);
+        el.cancelPasteBtn.addEventListener("click", closePaste);
+        el.savePasteBtn.addEventListener("click", () => {
+          const name = el.pasteDocName.value.trim() || `Tai_lieu_noi_bo_${state.knowledgeDocs.length + 1}.txt`;
+          const content = el.pasteDocContent.value.trim();
+          if (!content) {
+            showToast("Vui lòng nhập nội dung tài liệu.", "error");
+            return;
+          }
+          state.knowledgeDocs.push({ name, content });
+          SafeStorage.set("tr5m_kb_docs", state.knowledgeDocs);
+          renderKnowledgeBase();
+          closePaste();
+          showToast(`Đã lưu "${name}" vào Kho Kiến Thức.`, "success");
+        });
+
+        // Knowledge Base: Sample Profile
+        el.kbSampleBtn.addEventListener("click", () => {
+          const exists = state.knowledgeDocs.some((d) => d.name === SAMPLE_PROFILE.name);
+          if (!exists) {
+            state.knowledgeDocs.push({ ...SAMPLE_PROFILE });
+            SafeStorage.set("tr5m_kb_docs", state.knowledgeDocs);
+            renderKnowledgeBase();
+          }
+          selectCommand("/khop_noi_bo");
+          showToast("Đã nạp hồ sơ mẫu! Bấm Quét Xu Hướng để chạy /khop_noi_bo.", "success");
+        });
+
+        // Clear History
+        el.clearHistoryBtn.addEventListener("click", () => {
+          state.history = [];
+          state.currentReportId = null;
+          SafeStorage.set("tr5m_history", []);
+          renderHistory();
+          el.reportSection.classList.remove("visible");
+          el.welcomeSection.style.display = "flex";
+          showToast("Đã xóa toàn bộ lịch sử báo cáo.");
+        });
+
+        // Report Toolbar Actions
+        el.copyMdBtn.addEventListener("click", () => {
+          const rep = state.history.find((h) => h.id === state.currentReportId);
+          if (!rep) return;
+          const ta = document.createElement("textarea");
+          ta.value = rep.markdown;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            showToast("Đã sao chép Markdown!", "success");
+          } catch (e) {
+            showToast("Không thể sao chép tự động.", "error");
+          }
+          document.body.removeChild(ta);
+        });
+
+        el.downloadMdBtn.addEventListener("click", () => {
+          const rep = state.history.find((h) => h.id === state.currentReportId);
+          if (!rep) return;
+          const blob = new Blob([rep.markdown], { type: "text/markdown;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `TrendRadar5M_${rep.cmd.replace("/", "")}_${Date.now()}.md`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+
+        el.printPdfBtn.addEventListener("click", () => window.print());
+
+        // Settings Modal
+        el.settingsBtn.addEventListener("click", () => {
+          el.apiKeyInput.value = state.customApiKey || "";
+          el.settingsModal.classList.add("open");
+        });
+        const closeSettings = () => el.settingsModal.classList.remove("open");
+        el.closeSettingsModal.addEventListener("click", closeSettings);
+        el.clearApiKeyBtn.addEventListener("click", () => {
+          state.customApiKey = "";
+          el.apiKeyInput.value = "";
+          SafeStorage.remove("tr5m_api_key");
+          showToast("Đã xóa API Key tùy chọn.");
+        });
+        el.saveApiKeyBtn.addEventListener("click", () => {
+          state.customApiKey = el.apiKeyInput.value.trim();
+          SafeStorage.set("tr5m_api_key", state.customApiKey);
+          closeSettings();
+          showToast("Đã lưu cài đặt Gemini API Key.", "success");
+        });
+      }
+
+      function init() {
+        cacheDom();
+        applyTheme(state.theme);
+        renderCommandPills();
+        renderSectorPills();
+        renderKnowledgeBase();
+        renderHistory();
+        selectCommand("/quet");
+        bindEvents();
+        updateScrollTopVisibility();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
